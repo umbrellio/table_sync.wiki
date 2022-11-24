@@ -1,3 +1,20 @@
+## Setting notifier
+
+By default, notifications are disabled and notifier isn't set. You must set the notifier during application initialization:
+
+```ruby
+TableSync.notifier = TableSync::InstrumentAdapter::ActiveSupport
+```
+
+When you set the notifier, the notifications are automatically turned on:
+
+```ruby
+TableSync.notifier = TableSync::InstrumentAdapter::ActiveSupport
+p TableSync.notify # => "true"
+```
+
+Also, you can disable notifications: `TableSync.notify = false`.
+
 ## ActiveSupport adapter
 
 You can use an already existing ActiveSupport adapter:
