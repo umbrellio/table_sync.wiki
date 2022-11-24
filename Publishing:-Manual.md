@@ -91,8 +91,8 @@ TableSync::Publishing:Raw.new(...).message.message_params
       model_name: "User",
       original_attributes: batch,
       event: :create,
-      table_name: "users", # optional, for notifications
-      schema_name: "public", optional, for notifications
+      table_name: "users",   # optional, for notifications
+      schema_name: "public", # optional, for notifications
       routing_key: :custom_key,   # optional
       headers: { type: "admin" }, # optional
     ).publish_now
