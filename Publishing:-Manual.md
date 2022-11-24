@@ -24,7 +24,7 @@ You are responsible for the data you send!
 
 #### Pros:
 
-- very customizable; only requirement - `object_class` must exist
+- very customizable; only requirement - `model_name` must exist
 - you can send whatever data you want
 
 #### Cons:
