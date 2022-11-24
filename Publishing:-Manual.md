@@ -88,7 +88,7 @@ TableSync::Publishing:Raw.new(...).message.message_params
 
   data.each_with_index do |batch, i|
     TableSync::Publishing::Raw.new(
-      object_class: "User",
+      model_name: "User",
       original_attributes: batch,
       event: :create,
       routing_key: :custom_key,   # optional
