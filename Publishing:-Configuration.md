@@ -10,7 +10,7 @@ Models can implement `#attributes_for_sync` to override which attributes are pub
 
 ### `#attributes_for_destroy`
 
-Models can implement `#attributes_for_destroy` to override which attributes are published for `destroy` events. If not present, `needle` (primary key) is published.
+Models can implement `#attributes_for_destroy` to override which attributes are published for `destroy` events. If not present, all attributes are published.
 
 ### `#attributes_for_routing_key`
 
