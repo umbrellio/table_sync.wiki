@@ -364,4 +364,10 @@ def after_commit(&block)
   block.call
   return makes no sense
 end
+
+def validate_types(data)
+  check that types of fields in data are correct, e.g. number is not hash
+  it's needed for more readable errors
+  raise TableSync::DataError if types are invalid
+end
 ```
