@@ -326,6 +326,19 @@ end
 
 Сan be defined several times. Execution order guaranteed.
 
+### on_first_sync
+
+Performs code once after sync. To run the hook, the configured columns must match the entry’s columns.
+Entry model has to have `hooks (JSON/JSONB)` column in order to store information about completed hooks.
+
+```ruby
+on_first_sync(columns: %i[column1 columns], column1: value1, column2: value2) do |entry:|
+  return makes no sense
+end
+```
+
+Сan be defined several times. Execution order guaranteed.
+
 ## Custom model
 
 You can use custom model for receiving.
@@ -369,5 +382,16 @@ def validate_types(data)
   # check that types of fields in data are correct, e.g. number is not hash
   # it's needed for more readable errors
   raise TableSync::DataError if types are invalid
+end
+
+def try_advisory_lock(lock_key)
+  # Implementation of advisory lock
+  yield
+end
+
+def find_and_save(keys:)
+  # Find an entry by keys
+  yield entry
+  # save an entry
 end
 ```
